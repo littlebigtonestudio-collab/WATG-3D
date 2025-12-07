@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1">&lt;title&gt;WATG 3D Frame&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Three.js UMD --&gt;</p>
+<p class="p1">&lt;script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- GLTFLoader --&gt;</p>
+<p class="p1">&lt;script src="https://cdn.jsdelivr.net/npm/three@0.165.0/examples/js/loaders/GLTFLoader.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body, html {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: black;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 200vh; /* Extra scroll space */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>#container {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="container"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">// Scene Setup</p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">const container = document.getElementById("container");</p>
+<p class="p2"><br></p>
+<p class="p1">const scene = new THREE.Scene();</p>
+<p class="p2"><br></p>
+<p class="p1">const camera = new THREE.PerspectiveCamera(</p>
+<p class="p1"><span class="Apple-converted-space">  </span>40,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.innerWidth / window.innerHeight,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>0.1,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>200</p>
+<p class="p1">);</p>
+<p class="p1">camera.position.set(0, 0, 5);</p>
+<p class="p2"><br></p>
+<p class="p1">const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });</p>
+<p class="p1">renderer.setSize(window.innerWidth, window.innerHeight);</p>
+<p class="p1">renderer.setPixelRatio(window.devicePixelRatio);</p>
+<p class="p1">container.appendChild(renderer.domElement);</p>
+<p class="p2"><br></p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">// Lights</p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">const light1 = new THREE.DirectionalLight(0xffffff, 1.4);</p>
+<p class="p1">light1.position.set(2, 2, 5);</p>
+<p class="p1">scene.add(light1);</p>
+<p class="p2"><br></p>
+<p class="p1">const ambient = new THREE.AmbientLight(0xffffff, 0.4);</p>
+<p class="p1">scene.add(ambient);</p>
+<p class="p2"><br></p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">// Load GLB Model</p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">const loader = new THREE.GLTFLoader();</p>
+<p class="p2"><br></p>
+<p class="p1">loader.load(</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"https://cdn.jsdelivr.net/gh/littlebigtonestudio-collab/WATG-3D/victorian%20frame%202%20smaller%20wip%201.glb",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function (gltf) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const model = gltf.scene;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>model.traverse((child) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (child.isMesh) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>child.material.side = THREE.DoubleSide;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Adjust scale if needed</p>
+<p class="p1"><span class="Apple-converted-space">    </span>model.scale.set(1, 1, 1);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>scene.add(model);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>console.log("MODEL LOADED ✓");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>undefined,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function (error) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>console.error("GLB load error:", error);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">);</p>
+<p class="p2"><br></p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">// Scroll → Camera Movement</p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">let scrollY = 0;</p>
+<p class="p2"><br></p>
+<p class="p1">window.addEventListener("scroll", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>scrollY = window.scrollY;</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">function updateCamera() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const targetZ = 5 - scrollY * 0.01;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>camera.position.z += (targetZ - camera.position.z) * 0.1;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">// Animation Loop</p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">function animate() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>requestAnimationFrame(animate);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateCamera();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderer.render(scene, camera);</p>
+<p class="p1">}</p>
+<p class="p1">animate();</p>
+<p class="p2"><br></p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">// Resize Handling</p>
+<p class="p1">// ---------------------------</p>
+<p class="p1">window.addEventListener("resize", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>camera.aspect = window.innerWidth / window.innerHeight;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>camera.updateProjectionMatrix();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderer.setSize(window.innerWidth, window.innerHeight);</p>
+<p class="p1">});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
